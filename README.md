@@ -39,7 +39,7 @@ npm install pi-widget-core
 Pin a specific version when you want reproducible installs:
 
 ```bash
-npm install pi-widget-core@0.1.15
+npm install pi-widget-core@0.1.16
 ```
 
 ## Quick start
@@ -91,6 +91,8 @@ provider.refresh();
 // when shutting down
 provider.stop();
 ```
+
+`refresh()` is a push: it publishes to the host registry while a host is present and renders through `sink` otherwise. A provider registered before the host appears is republished automatically when host presence changes — no extra `refresh()` is needed.
 
 For lower-level control, `createProviderRuntime()` accepts explicit `update()` payloads instead of callback getters.
 

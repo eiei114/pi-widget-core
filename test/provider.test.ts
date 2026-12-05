@@ -340,3 +340,57 @@ test("registered provider refresh returns defensive snapshots", () => {
     clearHostPresent();
   }
 });
+
+test("registered provider is republished when the host appears without an extra refresh", (t) => {
+  clearProviderEntries();
+  clearHostPresent();
+
+  const widgetCalls: Array<string[] | undefined> = [];
+  const provider = registerProvider({
+    id: "late-host-provider",
+    widgetId: "late-host-widget",
+    getUpdatedAt: () => "2026-06-15T12:00:00.000Z",
+    getRenderedLines: () => ({ available: true, lines: ["refreshed line"] }),
+    sink: {
+      setWidget: (_id, rendered) => {
+        widgetCalls.push(rendered ? [...rendered] : undefined);
+      },
+    },
+  });
+  // The presence store lives on globalThis, so restore it even when an assertion fails.
+  t.after(() => {
+    provider.stop();
+    clearProviderEntries();
+    clearHostPresent();
+  });
+
+  // Registered and refreshed while no host is present: standalone render only.
+  provider.refresh();
+  assert.equal(provider.getMode(), "standalone");
+  assert.deepEqual(listProviderEntries(), []);
+  assert.deepEqual(widgetCalls.at(-1), ["refreshed line"]);
+
+  // The host appears: the presence event republishes the latest entry without another refresh().
+  markHostPresent();
+  const published = listProviderEntries();
+  assert.equal(provider.getMode(), "host-owned");
+  assert.equal(published.length, 1);
+  assert.deepEqual(published[0], {
+    providerId: "late-host-provider",
+    available: true,
+    lines: ["refreshed line"],
+    updatedAt: "2026-06-15T12:00:00.000Z",
+    priority: 0,
+    tags: undefined,
+    mode: undefined,
+    ttlMs: undefined,
+  });
+  // The standalone sink is cleared with undefined, never an empty array.
+  assert.equal(widgetCalls.at(-1), undefined);
+
+  // The host leaves: the registry entry is removed and the sink renders lines again.
+  clearHostPresent();
+  assert.equal(provider.getMode(), "standalone");
+  assert.deepEqual(listProviderEntries(), []);
+  assert.deepEqual(widgetCalls.at(-1), ["refreshed line"]);
+});
