@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning.
 
+## 0.1.16 - 2026-12-08
+
+- chore: prepare patch release with Pi SDK 1.8.0 compatibility pins
+- test: record Windows real-host Pi SDK 1.8.0 smoke evidence, replacing the 1.7.0 report
+
 ## 0.1.15 - 2026-12-01
 
 - chore: prepare patch release with Pi SDK 1.7.0 compatibility pins
