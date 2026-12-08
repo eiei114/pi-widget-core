@@ -340,3 +340,171 @@ test("registered provider refresh returns defensive snapshots", () => {
     clearHostPresent();
   }
 });
+
+test("provider runtime update after stop throws and repeated stop is a no-op", (t) => {
+  clearProviderEntries();
+  clearHostPresent();
+
+  const widgetCalls: Array<string[] | undefined> = [];
+  const runtime = createProviderRuntime({
+    providerId: "stopped-runtime-provider",
+    widgetId: "stopped-runtime-widget",
+    sink: {
+      setWidget: (_id, lines) => {
+        widgetCalls.push(lines ? [...lines] : undefined);
+      },
+    },
+  });
+  t.after(() => {
+    runtime.stop();
+    clearProviderEntries();
+    clearHostPresent();
+  });
+
+  runtime.update({
+    available: true,
+    lines: ["before stop"],
+    updatedAt: "2026-06-15T12:00:00.000Z",
+  });
+  runtime.stop();
+  assert.deepEqual(widgetCalls.at(-1), undefined);
+  const callsAfterStop = widgetCalls.length;
+
+  runtime.stop();
+  assert.equal(widgetCalls.length, callsAfterStop);
+
+  assert.throws(
+    () => runtime.update({
+      available: true,
+      lines: ["late timer"],
+      updatedAt: "2026-06-15T12:01:00.000Z",
+    }),
+    new Error("Provider runtime for stopped-runtime-provider is stopped"),
+  );
+  assert.equal(widgetCalls.length, callsAfterStop);
+  assert.deepEqual(listProviderEntries(), []);
+});
+
+test("registerProvider refresh after stop throws and repeated stop is a no-op", (t) => {
+  clearProviderEntries();
+  clearHostPresent();
+
+  const widgetCalls: Array<string[] | undefined> = [];
+  const provider = registerProvider({
+    id: "stopped-registered-provider",
+    widgetId: "stopped-registered-widget",
+    getUpdatedAt: () => "2026-06-15T12:00:00.000Z",
+    getRenderedLines: () => ["registered line"],
+    sink: {
+      setWidget: (_id, lines) => {
+        widgetCalls.push(lines ? [...lines] : undefined);
+      },
+    },
+  });
+  t.after(() => {
+    provider.stop();
+    clearProviderEntries();
+    clearHostPresent();
+  });
+
+  provider.stop();
+  assert.deepEqual(widgetCalls.at(-1), undefined);
+  const callsAfterStop = widgetCalls.length;
+
+  provider.stop();
+  assert.equal(widgetCalls.length, callsAfterStop);
+
+  assert.throws(
+    () => provider.refresh(),
+    new Error("Provider runtime for stopped-registered-provider is stopped"),
+  );
+  assert.equal(widgetCalls.length, callsAfterStop);
+  assert.deepEqual(listProviderEntries(), []);
+});
+
+test("host presence changes after stop neither re-publish nor re-render", (t) => {
+  clearProviderEntries();
+  clearHostPresent();
+
+  const widgetCalls: Array<string[] | undefined> = [];
+  const runtime = createProviderRuntime({
+    providerId: "late-presence-provider",
+    widgetId: "late-presence-widget",
+    sink: {
+      setWidget: (_id, lines) => {
+        widgetCalls.push(lines ? [...lines] : undefined);
+      },
+    },
+  });
+  t.after(() => {
+    runtime.stop();
+    clearProviderEntries();
+    clearHostPresent();
+  });
+
+  runtime.update({
+    available: true,
+    lines: ["last line"],
+    updatedAt: "2026-06-15T12:00:00.000Z",
+  });
+  runtime.stop();
+  const callsAfterStop = widgetCalls.length;
+
+  // stop() disposes the presence listener before removing the entry, so a late
+  // host-presence transition must stay silent for this runtime.
+  markHostPresent();
+  assert.deepEqual(listProviderEntries(), []);
+  assert.equal(widgetCalls.length, callsAfterStop);
+
+  clearHostPresent();
+  assert.deepEqual(listProviderEntries(), []);
+  assert.equal(widgetCalls.length, callsAfterStop);
+});
+
+test("provider runtime rejects mismatched provider ids but accepts padded or absent ids", (t) => {
+  clearProviderEntries();
+  clearHostPresent();
+
+  const runtime = createProviderRuntime({ providerId: "guard-provider" });
+  t.after(() => {
+    runtime.stop();
+    clearProviderEntries();
+    clearHostPresent();
+  });
+
+  markHostPresent();
+  const updatedAt = "2026-06-15T12:00:00.000Z";
+
+  assert.throws(
+    () => runtime.update({
+      providerId: "other-provider",
+      available: true,
+      lines: ["wrong id"],
+      updatedAt,
+    }),
+    new Error("Provider runtime mismatch: expected guard-provider, received other-provider"),
+  );
+  assert.deepEqual(listProviderEntries(), []);
+
+  const padded = runtime.update({
+    providerId: "  guard-provider  ",
+    available: true,
+    lines: ["padded id"],
+    updatedAt,
+  });
+  assert.equal(padded.providerId, "guard-provider");
+  assert.deepEqual(listProviderEntries()[0]?.lines, ["padded id"]);
+
+  const absent = runtime.update({ available: true, lines: ["absent id"], updatedAt });
+  assert.equal(absent.providerId, "guard-provider");
+  assert.deepEqual(listProviderEntries()[0]?.lines, ["absent id"]);
+
+  const blank = runtime.update({
+    providerId: "   ",
+    available: true,
+    lines: ["blank id"],
+    updatedAt,
+  });
+  assert.equal(blank.providerId, "guard-provider");
+  assert.deepEqual(listProviderEntries()[0]?.lines, ["blank id"]);
+});
