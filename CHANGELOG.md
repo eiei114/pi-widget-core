@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning.
 
+## 0.1.17 - 2026-12-13
+
+- docs: state that provider `refresh()` pushes to the host registry only while a host is present, and that presence changes republish automatically
+- test: cover the create-standalone → host appears → host leaves republish ordering
+
 ## 0.1.16 - 2026-12-08
 
 - chore: prepare patch release with Pi SDK 1.8.0 compatibility pins

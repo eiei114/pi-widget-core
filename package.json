@@ -1,6 +1,6 @@
 {
   "name": "pi-widget-core",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Maintainer-facing core library for Pi widget host/provider protocol, presence switching, and shared runtime helpers.",
   "type": "module",
   "license": "MIT",
