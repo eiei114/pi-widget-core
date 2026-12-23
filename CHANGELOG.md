@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning.
 
+## 0.1.18 - 2026-12-23
+
+- chore: bump the Pi SDK dev dependency group (Dependabot #52)
+
 ## 0.1.17 - 2026-12-13
 
 - docs: state that provider `refresh()` pushes to the host registry only while a host is present, and that presence changes republish automatically
