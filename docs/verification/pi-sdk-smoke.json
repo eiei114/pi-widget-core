@@ -2,12 +2,12 @@
   "schema_version": 1,
   "verification_contract": "pi-sdk-behavior-v2",
   "sdk_versions": {
-    "@earendil-works/pi-agent-core": "1.8.0",
-    "@earendil-works/pi-ai": "1.8.0",
-    "@earendil-works/pi-coding-agent": "1.8.0",
-    "@earendil-works/pi-tui": "1.8.0"
+    "@earendil-works/pi-agent-core": "1.9.1",
+    "@earendil-works/pi-ai": "1.9.1",
+    "@earendil-works/pi-coding-agent": "1.9.1",
+    "@earendil-works/pi-tui": "1.9.1"
   },
-  "platform": "win32",
+  "platform": "darwin",
   "model_inference": "none; actual Pi extension-handled RPC and provider-runtime paths",
   "unhandled_errors": 0,
   "extension_load_errors": 0,
@@ -17,12 +17,12 @@
       "command": "npm run smoke:pi",
       "exit_code": 0,
       "passed": true,
-      "evidence": "{\"type\":\"extension_ui_request\",\"id\":\"5aa5744b-4b9a-43a8-b7cd-734ee6d438d2\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"91f797d8-c584-4f22-ac45-87fe6a877895\",\"method\":\"notify\",\"message\":\"pi-widget-core:{\\\"providerId\\\":\\\"pi-widget-core-sdk-smoke\\\",\\\"available\\\":true,\\\"lines\\\":[\\\"widget core provider is live\\\"],\\\"updatedAt\\\":\\\"2026-10-16T00:00:00.000Z\\\",\\\"priority\\\":0}\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n[pi-widget-core-smoke] clean_shutdown\n",
+      "evidence": "{\"type\":\"extension_ui_request\",\"id\":\"d8601eb6-7328-4733-879c-7d6437b05dc6\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"c5c15006-45bb-4a37-846d-d953cf0c028d\",\"method\":\"notify\",\"message\":\"pi-widget-core:{\\\"providerId\\\":\\\"pi-widget-core-sdk-smoke\\\",\\\"available\\\":true,\\\"lines\\\":[\\\"widget core provider is live\\\"],\\\"updatedAt\\\":\\\"2026-10-16T00:00:00.000Z\\\",\\\"priority\\\":0}\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/providers.md\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/models.md\n[pi-widget-core-smoke] clean_shutdown\n",
       "assertions": [
         {
           "id": "extension_registered",
           "expected": "Actual Pi emits the widget-core session-start status",
-          "observed": "{\"type\":\"extension_ui_request\",\"id\":\"5aa5744b-4b9a-43a8-b7cd-734ee6d438d2\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}",
+          "observed": "{\"type\":\"extension_ui_request\",\"id\":\"d8601eb6-7328-4733-879c-7d6437b05dc6\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}",
           "passed": true
         }
       ]
@@ -32,7 +32,7 @@
       "command": "npm run smoke:pi",
       "exit_code": 0,
       "passed": true,
-      "evidence": "{\"type\":\"extension_ui_request\",\"id\":\"c356ad46-bfda-4462-aa0b-15e141214750\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"57c8aec7-0c9e-4a33-92c7-0180d3f7dc91\",\"method\":\"notify\",\"message\":\"pi-widget-core:{\\\"providerId\\\":\\\"pi-widget-core-sdk-smoke\\\",\\\"available\\\":true,\\\"lines\\\":[\\\"widget core provider is live\\\"],\\\"updatedAt\\\":\\\"2026-10-16T00:00:00.000Z\\\",\\\"priority\\\":0}\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n[pi-widget-core-smoke] clean_shutdown\n",
+      "evidence": "{\"type\":\"extension_ui_request\",\"id\":\"c1f2254d-00ff-46e0-8670-f76267868eef\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"19428bff-c259-42a4-9f21-106001525bb3\",\"method\":\"notify\",\"message\":\"pi-widget-core:{\\\"providerId\\\":\\\"pi-widget-core-sdk-smoke\\\",\\\"available\\\":true,\\\"lines\\\":[\\\"widget core provider is live\\\"],\\\"updatedAt\\\":\\\"2026-10-16T00:00:00.000Z\\\",\\\"priority\\\":0}\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/providers.md\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/models.md\n[pi-widget-core-smoke] clean_shutdown\n",
       "assertions": [
         {
           "id": "feature_response",
@@ -47,12 +47,12 @@
       "command": "npm run smoke:pi",
       "exit_code": 0,
       "passed": true,
-      "evidence": "{\"type\":\"extension_ui_request\",\"id\":\"498ab85a-e4ab-4a45-95a0-ca9588da952a\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"631ae128-e222-43e2-8559-4d794ac2d093\",\"method\":\"notify\",\"message\":\"pi-widget-core-error:providerId is required\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n[pi-widget-core-smoke] clean_shutdown\n",
+      "evidence": "{\"type\":\"extension_ui_request\",\"id\":\"6773f966-e158-4443-8ac5-662961b145d9\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"579c7eee-e51c-4bbf-bd64-f70646d5502c\",\"method\":\"notify\",\"message\":\"pi-widget-core-error:providerId is required\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/providers.md\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/models.md\n[pi-widget-core-smoke] clean_shutdown\n",
       "assertions": [
         {
           "id": "handled_error",
           "expected": "Invalid provider ID is rejected by core and handled by the actual Pi extension",
-          "observed": "{\"prompt\":{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}},\"errorNotification\":{\"type\":\"extension_ui_request\",\"id\":\"631ae128-e222-43e2-8559-4d794ac2d093\",\"method\":\"notify\",\"message\":\"pi-widget-core-error:providerId is required\",\"notifyType\":\"info\"}}",
+          "observed": "{\"prompt\":{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}},\"errorNotification\":{\"type\":\"extension_ui_request\",\"id\":\"579c7eee-e51c-4bbf-bd64-f70646d5502c\",\"method\":\"notify\",\"message\":\"pi-widget-core-error:providerId is required\",\"notifyType\":\"info\"}}",
           "passed": true
         }
       ]
@@ -62,12 +62,12 @@
       "command": "npm run smoke:pi",
       "exit_code": 0,
       "passed": true,
-      "evidence": "--- first Pi process ---\n{\"type\":\"extension_ui_request\",\"id\":\"b15ac028-801e-47fb-8afb-b24730eebce5\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"54eb6833-9c0c-4f91-a3df-885aa4beb789\",\"method\":\"notify\",\"message\":\"pi-widget-core:{\\\"providerId\\\":\\\"pi-widget-core-sdk-smoke\\\",\\\"available\\\":true,\\\"lines\\\":[\\\"widget core provider is live\\\"],\\\"updatedAt\\\":\\\"2026-10-16T00:00:00.000Z\\\",\\\"priority\\\":0}\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n[pi-widget-core-smoke] clean_shutdown\n\n--- second Pi process ---\n{\"type\":\"extension_ui_request\",\"id\":\"da6d743f-0cb2-4152-a68e-e6b86c6e82fa\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"b04244e9-92eb-42d9-9ee5-a38cee47fa99\",\"method\":\"notify\",\"message\":\"pi-widget-core:{\\\"providerId\\\":\\\"pi-widget-core-sdk-smoke\\\",\\\"available\\\":true,\\\"lines\\\":[\\\"widget core provider is live\\\"],\\\"updatedAt\\\":\\\"2026-10-16T00:00:00.000Z\\\",\\\"priority\\\":0}\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\providers.md\n  F:\\multica_workspaces\\dotfield-9ac157d3a1bf\\dot-4954-690049ae57da\\workdir\\pi-widget-core\\node_modules\\@earendil-works\\pi-coding-agent\\docs\\models.md\n[pi-widget-core-smoke] clean_shutdown\n",
+      "evidence": "--- first Pi process ---\n{\"type\":\"extension_ui_request\",\"id\":\"fa4067c6-7a7d-45fd-92a1-d40510cc101b\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"8ef59579-fe52-4466-910b-8871103dabd9\",\"method\":\"notify\",\"message\":\"pi-widget-core:{\\\"providerId\\\":\\\"pi-widget-core-sdk-smoke\\\",\\\"available\\\":true,\\\"lines\\\":[\\\"widget core provider is live\\\"],\\\"updatedAt\\\":\\\"2026-10-16T00:00:00.000Z\\\",\\\"priority\\\":0}\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/providers.md\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/models.md\n[pi-widget-core-smoke] clean_shutdown\n\n--- second Pi process ---\n{\"type\":\"extension_ui_request\",\"id\":\"a96f1972-b282-4c29-a01c-ba1d88447094\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}\n{\"type\":\"extension_ui_request\",\"id\":\"aeb5060b-4320-4a6e-adf8-ee0d463677ad\",\"method\":\"notify\",\"message\":\"pi-widget-core:{\\\"providerId\\\":\\\"pi-widget-core-sdk-smoke\\\",\\\"available\\\":true,\\\"lines\\\":[\\\"widget core provider is live\\\"],\\\"updatedAt\\\":\\\"2026-10-16T00:00:00.000Z\\\",\\\"priority\\\":0}\",\"notifyType\":\"info\"}\n{\"type\":\"response\",\"command\":\"prompt\",\"success\":true,\"data\":{\"disposition\":\"handled\"}}\nWarning: No models available. Use /login to log into a provider via OAuth or API key. See:\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/providers.md\n  /Users/eiei114/.cache/oss-swarm/repos/pi-widget-core/node_modules/@earendil-works/pi-coding-agent/docs/models.md\n[pi-widget-core-smoke] clean_shutdown\n",
       "assertions": [
         {
           "id": "reloaded_extension_registered",
           "expected": "The second Pi process emits the widget-core session-start status",
-          "observed": "{\"type\":\"extension_ui_request\",\"id\":\"da6d743f-0cb2-4152-a68e-e6b86c6e82fa\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}",
+          "observed": "{\"type\":\"extension_ui_request\",\"id\":\"a96f1972-b282-4c29-a01c-ba1d88447094\",\"method\":\"setStatus\",\"statusKey\":\"widget-core\",\"statusText\":\"Pi widget core loaded\"}",
           "passed": true
         },
         {
@@ -89,12 +89,12 @@
       "command": "npm run smoke:pi",
       "exit_code": 0,
       "passed": true,
-      "evidence": "1.8.0\n",
+      "evidence": "1.9.1\n",
       "assertions": [
         {
           "id": "native_shell_boundary",
           "expected": "Native host shell launches local Pi CLI and prints its exact SDK version",
-          "observed": "{\"exit_code\":0,\"output\":\"1.8.0\",\"expectedVersion\":\"1.8.0\"}",
+          "observed": "{\"exit_code\":0,\"output\":\"1.9.1\",\"expectedVersion\":\"1.9.1\"}",
           "passed": true
         }
       ]
