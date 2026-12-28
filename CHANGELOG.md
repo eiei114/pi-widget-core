@@ -4,9 +4,10 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning.
 
-## 0.1.18 - 2026-12-23
+## 0.1.18 - 2026-12-29
 
 - chore: bump the Pi SDK dev dependency group (Dependabot #52)
+- chore: bump the npm dev dependency group (Dependabot #54)
 
 ## 0.1.17 - 2026-12-13
 
